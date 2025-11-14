@@ -1,0 +1,25 @@
+{
+  "name": "personal-assistant",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pranjalarora98/personal-assistant.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/pranjalarora98/personal-assistant/issues"
+  },
+  "homepage": "https://github.com/pranjalarora98/personal-assistant#readme",
+  "dependencies": {
+    "@langchain/core": "^1.0.1",
+    "@langchain/groq": "^1.0.0",
+    "@langchain/langgraph": "^1.0.1",
+    "zod": "^3.25.76"
+  }
+}
