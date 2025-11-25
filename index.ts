@@ -1,14 +1,16 @@
 import { ChatGroq } from "@langchain/groq";
-import { createEventTool } from "./tools.ts";
+import { createEventTool, getEventTool } from "./tools.ts";
 import { END, MessagesAnnotation, StateGraph } from "@langchain/langgraph";
 import { ToolNode } from "@langchain/langgraph/prebuilt";
 
-const tools: any = [createEventTool];
+import "dotenv/config";
+
+const tools: any = [createEventTool, getEventTool];
 
 const model = new ChatGroq({
   model: "openai/gpt-oss-120b",
   temperature: 0,
-  apiKey: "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",
+  apiKey: process.env.GROQ_API_KEY!,
 }).bindTools(tools);
 
 async function callModel(state: typeof MessagesAnnotation.State) {
@@ -42,8 +44,7 @@ async function main() {
     messages: [
       {
         role: "user",
-        content:
-          "Can you please create a meeting for tomorrow at 3pm about project demo?",
+        content: "Can you please give all meetings scheduled for today for me?",
       },
     ],
   });
